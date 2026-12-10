@@ -131,9 +131,11 @@ def resolve_title(content: str, html_path: Path) -> str:
 
 
 def set_title_tag(content: str, title: str) -> str:
+    # Keep the existing indentation of the <title> line. The replacement used to
+    # prepend four spaces on every run, so titles drifted further right each time.
     return re.sub(
         r"<title>\s*.*?\s*</title>",
-        f"    <title>{html.escape(title)}</title>",
+        lambda _m: f"<title>{html.escape(title)}</title>",
         content,
         count=1,
         flags=re.DOTALL,

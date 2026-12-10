@@ -11,6 +11,7 @@ Static, no-build marketing site for [Storycatchers](https://storycatchers.be) (v
 - `scripts/` — Python maintenance scripts, run manually and locally (no CI hook committed here):
   - `optimize-seo-for-ai.py` — the SEO/AEO pipeline. Normalizes `<title>`, meta description, OG/Twitter tags, canonical/hreflang URLs, and JSON-LD (`WebPage`, `Organization`, `BreadcrumbList`, `JobPosting`, etc.) across every `*.html` file. Descriptions come from `seo-descriptions.json` (keyed by page path); job postings from `job-postings.json`. **Run this after adding or editing any page** so meta/structured data stay consistent — it's idempotent.
   - `generate-sitemap.py` — regenerates `sitemap.xml` from the HTML tree (skips `noindex` and redirect pages, follows hreflang links). Run after adding/removing pages.
+  - `sync-footer.py` — writes the shared footer from `scripts/partials/footer-nl.html` / `footer-en.html` into every page (`{{ROOT}}` = relative path to the site root). **Edit the partial, never a page's footer.** `--check` only reports pages that differ. Also runs in the deploy workflow.
   - `generate-video-posters.py`, `cleanup-wordpress-references.py` — one-off/occasional maintenance, not part of the regular edit loop.
 
 ## Local preview
@@ -26,7 +27,7 @@ or `python3 -m http.server 8811`, then open `http://localhost:8811/nl/`.
 
 ## Editing pages
 
-Pages are hand-authored HTML, not templated — when changing shared chrome (nav, footer, cookie banner) you generally need to repeat the edit across every page, in both `nl/` and `en/`. After content edits: re-run `optimize-seo-for-ai.py`, and `generate-sitemap.py` if pages were added/removed/renamed.
+Pages are hand-authored HTML, not templated. The footer is the exception: it comes from `scripts/partials/` via `sync-footer.py`. Other shared chrome (nav, cookie banner) still has to be repeated across every page, in both `nl/` and `en/`. After content edits: re-run `optimize-seo-for-ai.py`, and `generate-sitemap.py` if pages were added/removed/renamed.
 
 ## Git & deploy
 
