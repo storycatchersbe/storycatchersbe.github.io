@@ -597,12 +597,12 @@ def enhance_service(content: str, html_path: Path) -> str:
 
 NL_SERVICE_SLUGS = {
     "educatieve-videoreeksen", "evenementen", "hybride-conferenties", "interviews",
-    "live-streaming", "presentaties", "studios", "talkshows", "videoreeksen",
+    "live-streaming", "mobiele-studio", "presentaties", "studios", "talkshows", "videoreeksen",
     "virtuele-producties", "webinars",
 }
 EN_SERVICE_SLUGS = {
     "educational-video-series", "events", "hybrid-conferences", "interviews",
-    "live-streaming", "presentations", "talkshows", "video-series",
+    "live-streaming", "mobile-studio", "presentations", "talkshows", "video-series",
     "virtual-production", "webinar-studios", "webinars",
 }
 

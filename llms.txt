@@ -24,6 +24,7 @@
 - [Hybride conferenties](https://storycatchers.be/nl/aanbod/hybride-conferenties/): Verbind fysieke en online deelnemers naadloos in hybride conferenties.
 - [Interviews](https://storycatchers.be/nl/aanbod/interviews/): Professionele studio-interviews met top productiekwaliteit.
 - [Live streaming](https://storycatchers.be/nl/aanbod/live-streaming/): Vlekkeloze live streams voor events, town halls en conferenties.
+- [Mobiele studio](https://storycatchers.be/nl/aanbod/mobiele-studio/): Studiokwaliteit op locatie: webinars, livestreams en hybride events vanop je eigen plek, overal in België (o.a. Gent, Brussel, Leuven, Brugge, Tervuren).
 - [Presentaties](https://storycatchers.be/nl/aanbod/presentaties/): Presentaties op professioneel studioniveau — scherm, virtueel decor of digitale achtergrond.
 - [Webinar studio's in Antwerpen](https://storycatchers.be/nl/aanbod/studios/): Professionele, volledig uitgeruste webinar- en opnamestudio's.
 - [Talkshows](https://storycatchers.be/nl/aanbod/talkshows/): Studioformats voor talkshows, townhalls en panelgesprekken.
@@ -38,6 +39,7 @@
 - [Hybrid conferences](https://storycatchers.be/en/services/hybrid-conferences/): Connect onsite and online audiences seamlessly.
 - [Interviews](https://storycatchers.be/en/services/interviews/): Professional studio interviews with top production quality.
 - [Live streaming](https://storycatchers.be/en/services/live-streaming/): Flawless live streams for events, town halls and conferences.
+- [Mobile studio](https://storycatchers.be/en/services/mobile-studio/): Studio quality on location: webinars, livestreams and hybrid events from your own venue, anywhere in Belgium (incl. Ghent, Brussels, Leuven, Bruges, Tervuren).
 - [Presentations](https://storycatchers.be/en/services/presentations/): Elevate presentations to professional studio quality.
 - [Webinar studios](https://storycatchers.be/en/services/webinar-studios/): Professional webinar studios with optimal lighting, sound and guidance.
 - [Talkshows](https://storycatchers.be/en/services/talkshows/): Studio talkshow formats for town halls and expert panels.
@@ -58,6 +60,7 @@
 
 - Naam: Storycatchers
 - Locatie: De Koekenfabriek, Komiteitstraat 46-52, 2170 Merksem (Antwerpen), België
+- Werkgebied / Service area: vaste studio's in Antwerpen (Merksem) en met de mobiele studio overal in België / permanent studios in Antwerp (Merksem) and a mobile studio anywhere in Belgium
 - E-mail: hallo@storycatchers.be
 - Telefoon: +32 3 369 94 46
 - Website: https://storycatchers.be
