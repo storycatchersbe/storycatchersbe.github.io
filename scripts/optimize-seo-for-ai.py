@@ -704,7 +704,9 @@ def enhance_case_mentions(content: str, html_path: Path) -> str:
     if rel.endswith("cases/index.html") or "/cases-overview/" in rel:
         return content
 
-    body = content.split('<footer class="footer">', 1)[0]
+    # Only the visible page body: the JSON-LD in <head> lists every service (the
+    # OfferCatalog), so searching there would link every case to every service.
+    body = content.split("<body", 1)[-1].split('<footer class="footer">', 1)[0]
     lang = page_language(html_path, content)
     prefix, valid_slugs, _ = SERVICE_CATALOGS[lang]
 
@@ -712,8 +714,6 @@ def enhance_case_mentions(content: str, html_path: Path) -> str:
     for slug in INLINE_SERVICE_LINK_PATTERN.findall(body):
         if slug in valid_slugs and slug not in seen:
             seen.append(slug)
-    if not seen:
-        return content
 
     match = re.search(
         r'(<script type="application/ld\+json">)(.*?)(</script>)',
@@ -732,9 +732,12 @@ def enhance_case_mentions(content: str, html_path: Path) -> str:
     if not webpage:
         return content
 
-    webpage["mentions"] = [
-        {"@id": f"{SITE}/{prefix}/{slug}/#service"} for slug in seen
-    ]
+    if seen:
+        webpage["mentions"] = [
+            {"@id": f"{SITE}/{prefix}/{slug}/#service"} for slug in seen
+        ]
+    else:
+        webpage.pop("mentions", None)
 
     updated_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return content[: match.start(2)] + updated_json + content[match.end(2) :]
