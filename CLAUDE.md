@@ -4,7 +4,8 @@ Static, no-build marketing site for [Storycatchers](https://storycatchers.be) (v
 
 ## Structure
 
-- `nl/` — Dutch pages (primary language), `en/` — English pages. Every NL page has a mirrored EN counterpart at an analogous (translated) path, e.g. `nl/aanbod/webinars/` ↔ `en/services/webinars/`.
+- `nl/` — Dutch pages (primary language), `en/` — English pages. Every NL page has a mirrored EN counterpart at an analogous (translated) path, e.g. `nl/aanbod/webinars/` ↔ `en/services/webinars/`. A French version (`fr/`) is planned and follows the same rule.
+- **NL is the master.** Every change is made first in the NL page and carried over to the EN version (and the FR version, once it exists) in the same PR. A PR that changes only one language is not merged unless Hans explicitly allows it (e.g. a page that deliberately exists only in Dutch, like a campaign landing page or `nl/productie/`). **Exception:** job postings (`nl/werken-bij-storycatchers/`, `nl/vacature/`) exist only in Dutch and are not linked from the EN or FR navigation. Redirect stubs for old URLs need no counterpart.
 - `index.html` at the root just redirects to `nl/`.
 - `assets/` — css, js, fonts, images, video. No build step: edit these files directly.
 - `nl/productie/` — internal production docs, deliberately excluded from indexing (`robots.txt` disallow, not linked in `llms.txt`). Don't link to it from public pages.
@@ -27,7 +28,7 @@ or `python3 -m http.server 8811`, then open `http://localhost:8811/nl/`.
 
 ## Editing pages
 
-Pages are hand-authored HTML, not templated. The footer is the exception: it comes from `scripts/partials/` via `sync-footer.py`. Other shared chrome (nav, cookie banner) still has to be repeated across every page, in both `nl/` and `en/`. After content edits: re-run `optimize-seo-for-ai.py`, and `generate-sitemap.py` if pages were added/removed/renamed.
+Pages are hand-authored HTML, not templated. The footer is the exception: it comes from `scripts/partials/` via `sync-footer.py`. Other shared chrome (nav, cookie banner) still has to be repeated across every page, in every language folder. After content edits: re-run `optimize-seo-for-ai.py`, and `generate-sitemap.py` if pages were added/removed/renamed.
 
 ## Git & deploy
 
