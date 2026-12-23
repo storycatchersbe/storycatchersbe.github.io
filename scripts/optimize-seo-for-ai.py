@@ -48,7 +48,7 @@ WEBSITE_LOCALES = {
     "en": {
         "inLanguage": "en-US",
         "description": (
-            "Digital studio productions and webinars for ambitious organizations."
+            "Digital studio productions and webinars for ambitious organisations."
         ),
     },
     "fr": {
