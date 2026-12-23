@@ -4,6 +4,8 @@
 
 > Storycatchers is an Antwerp-based producer of digital studio productions, webinars, live streaming, hybrid conferences and educational video series. We help organizations communicate smarter with employees, customers and stakeholders through professional video and event productions.
 
+> Storycatchers est un producteur anversois de productions digitales en studio, webinaires, streaming en direct, conférences hybrides et séries de vidéos éducatives. Nous aidons les organisations à mieux communiquer avec leurs équipes, leurs clients et leurs parties prenantes, dans nos studios à Anvers ou sur site avec notre studio mobile, à Bruxelles et partout en Belgique.
+
 ## Kernpagina's / Key pages
 
 - [Homepage NL](https://storycatchers.be/nl/): Overzicht van diensten en aanpak
@@ -16,6 +18,11 @@
 - [Solutions EN](https://storycatchers.be/en/solutions/): Solutions by audience (executives, marketers, HR, events)
 - [Contact NL](https://storycatchers.be/nl/contact/): Contactgegevens en offerte-aanvraag
 - [Contact EN](https://storycatchers.be/en/contact/): Contact details and quote request
+- [Page d’accueil FR](https://storycatchers.be/fr/): Aperçu des services en français
+- [Services FR](https://storycatchers.be/fr/services/): Webinaires, streaming en direct, talk-shows, conférences hybrides, séries vidéo
+- [Réalisations FR](https://storycatchers.be/fr/realisations/): Projets de référence et témoignages de clients
+- [Solutions FR](https://storycatchers.be/fr/solutions/): Solutions par public (dirigeants, marketeurs, formation, événements)
+- [Contact FR](https://storycatchers.be/fr/contact/): Coordonnées et demande de devis
 
 ## Diensten NL / Services NL
 
@@ -47,6 +54,30 @@
 - [Virtual production](https://storycatchers.be/en/services/virtual-production/): Virtual sets, real impact — professional video without leaving the studio.
 - [Webinars](https://storycatchers.be/en/services/webinars/): Professional webinars from strategy and scripting to live guidance.
 
+## Services FR
+
+- [Séries de vidéos éducatives](https://storycatchers.be/fr/services/videos-educatives/): Accueillir de nouveaux collègues, former des clients, apprendre plus efficacement : les séries de vidéos éducatives aident les responsables de formation.
+- [Solutions pour événements](https://storycatchers.be/fr/services/evenements/): De l’inscription au streaming en direct : Storycatchers fournit l’épine dorsale technique de vos événements professionnels, congrès et conférences hybrides.
+- [Solutions pour conférences hybrides](https://storycatchers.be/fr/services/conferences-hybrides/): Réunissez participants sur place et en ligne. Storycatchers conçoit et produit des conférences hybrides où chacun se sent entendu.
+- [Interviews](https://storycatchers.be/fr/services/interviews/): Interview de CEO, parole d’expert ou entretien prêt pour le podcast ? Des interviews en studio d’une qualité professionnelle. Réservez votre session.
+- [Streaming en direct d’événements et de conférences](https://storycatchers.be/fr/services/streaming-en-direct/): Un streaming en direct irréprochable pour événements, town halls et conférences, sur site ou depuis nos studios à Anvers. Fiable et professionnel.
+- [Studio mobile pour webinaires et captations en direct sur site](https://storycatchers.be/fr/services/studio-mobile/): La qualité d’un studio chez vous : avec le studio mobile de Storycatchers, nous diffusons vos webinaires, captations et événements hybrides partout en Belgique.
+- [Présentations](https://storycatchers.be/fr/services/presentations/): Webinaire en direct ou série de vidéos éducatives : donnez à vos présentations un niveau studio. Écran, décor virtuel ou fond digital.
+- [Studios de webinaire à Anvers](https://storycatchers.be/fr/services/studios/): Studios de webinaire professionnels à Anvers : entièrement équipés, accompagnés et prêts pour votre prochain webinaire, talk-show ou production en direct.
+- [Talk-shows](https://storycatchers.be/fr/services/talk-shows/): Town hall façon show télévisé ou table ronde inspirante ? Des formats de talk-show qui captivent votre public, avec une régie millimétrée et vos couleurs.
+- [Séries vidéo](https://storycatchers.be/fr/services/series-video/): Finies les vidéos isolées. Créez des séries vidéo reconnaissables, qui répondent aux besoins de votre public et renforcent l’impact de votre communication.
+- [Productions virtuelles](https://storycatchers.be/fr/services/productions-virtuelles/): Des décors virtuels, un vrai résultat : réalisez des vidéos professionnelles sans quitter le studio. Découvrez les productions virtuelles de Storycatchers.
+- [Solutions pour webinaires](https://storycatchers.be/fr/services/webinaires/): Des webinaires professionnels qui captivent votre public, de la stratégie et du script à la production en studio et à l’accompagnement en direct.
+
+## Solutions FR
+
+- [Solutions pour entreprises audiovisuelles](https://storycatchers.be/fr/solutions/entreprises-audiovisuelles/): Travaillez avec Storycatchers pour vos studios de webinaire, événements hybrides et productions en direct : un partenaire fiable pour entreprises audiovisuelles.
+- [Solutions pour administrateurs et dirigeants](https://storycatchers.be/fr/solutions/administrateurs/): Dirigez avec clarté et impact : productions en studio et événements digitaux pour toucher chaque partie prenante avec un message convaincant.
+- [Solutions pour professionnels de la communication](https://storycatchers.be/fr/solutions/professionnels-de-la-communication/): Vidéo, webinaires et événements digitaux qui renforcent votre stratégie de communication : des solutions sur mesure pour professionnels ambitieux.
+- [Solutions pour organisateurs d’événements](https://storycatchers.be/fr/solutions/organisateurs-d-evenements/): Conférences hybrides, streaming en direct et inscription des visiteurs : Storycatchers offre aux organisateurs la technologie pour un événement sans faille.
+- [Solutions pour marketeurs](https://storycatchers.be/fr/solutions/marketeurs/): Séries vidéo, webinaires et contenus en studio qui renforcent votre marque : des solutions pour marketeurs qui veulent un impact mesurable.
+- [Solutions pour responsables de formation](https://storycatchers.be/fr/solutions/responsables-de-formation/): Séries de vidéos éducatives et webinaires pour un apprentissage maximal : des solutions pratiques pour responsables de formation.
+
 ## Oplossingen per doelgroep NL / Solutions by audience EN
 
 - [AV-bedrijven](https://storycatchers.be/nl/oplossingen/av-bedrijven/) · [AV companies](https://storycatchers.be/en/solutions/av-companies/)
@@ -71,6 +102,7 @@
 
 - Nederlands (primair): https://storycatchers.be/nl/
 - English: https://storycatchers.be/en/
+- Français: https://storycatchers.be/fr/
 
 ## Niet openbaar / Not public
 

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://storycatchers.be"
 DESCRIPTIONS_PATH = Path(__file__).with_name("seo-descriptions.json")
 JOB_POSTINGS_PATH = Path(__file__).with_name("job-postings.json")
+FR_URLS_PATH = Path(__file__).with_name("fr-urls.json")
 
 LEGACY_META_BLOCK = re.compile(
     r"<!-- GENERAL META -->[\s\S]*?"
@@ -42,9 +43,22 @@ CONTACT_ORG_FIELDS = {
     "email": "hallo@storycatchers.be",
 }
 
-EN_WEBSITE_DESCRIPTION = (
-    "Digital studio productions and webinars for ambitious organizations."
-)
+# Per language: values for the WebSite node. NL is the master and is left as is.
+WEBSITE_LOCALES = {
+    "en": {
+        "inLanguage": "en-US",
+        "description": (
+            "Digital studio productions and webinars for ambitious organizations."
+        ),
+    },
+    "fr": {
+        "inLanguage": "fr-BE",
+        "description": (
+            "Productions digitales en studio et webinaires pour les organisations ambitieuses."
+        ),
+    },
+}
+FR_HREFLANG = "fr-BE"
 CAREERS_URL = f"{SITE}/nl/werken-bij-storycatchers/"
 CAREERS_BREADCRUMB_NAME = "Werken bij Storycatchers"
 JOB_LOCATION = {
@@ -362,11 +376,13 @@ def fix_json_ld_urls(content: str) -> str:
     return content[: match.start(2)] + updated_json + content[match.end(2) :]
 
 
-def is_english_page(html_path: Path, content: str) -> bool:
+def page_language(html_path: Path, content: str) -> str:
     rel = html_path.relative_to(ROOT).as_posix()
-    if rel.startswith("en/"):
-        return True
-    return bool(re.search(r'<html[^>]*\slang=["\']en["\']', content, re.IGNORECASE))
+    for lang in ("en", "fr"):
+        if rel.startswith(f"{lang}/"):
+            return lang
+    match = re.search(r'<html[^>]*\slang=["\'](en|fr)(?:-[a-z]+)?["\']', content, re.IGNORECASE)
+    return match.group(1).lower() if match else "nl"
 
 
 def replace_json_ld_refs(node: object, replacements: dict[str, str]) -> None:
@@ -391,25 +407,26 @@ def fix_vacancy_breadcrumbs(graph: list[dict]) -> None:
                 item["name"] = CAREERS_BREADCRUMB_NAME
 
 
-def localize_english_json_ld(graph: list[dict]) -> None:
+def localize_json_ld(graph: list[dict], lang: str) -> None:
+    locale = WEBSITE_LOCALES[lang]
     replacements = {
-        f"{SITE}/nl/#website": f"{SITE}/en/#website",
-        f"{SITE}/nl/#organization": f"{SITE}/en/#organization",
+        f"{SITE}/nl/#website": f"{SITE}/{lang}/#website",
+        f"{SITE}/nl/#organization": f"{SITE}/{lang}/#organization",
     }
     replace_json_ld_refs(graph, replacements)
 
     for node in graph:
         node_type = node.get("@type")
         if node_type == "WebSite":
-            node["@id"] = f"{SITE}/en/#website"
-            node["url"] = f"{SITE}/en/"
-            node["description"] = EN_WEBSITE_DESCRIPTION
-            node["inLanguage"] = "en-US"
+            node["@id"] = f"{SITE}/{lang}/#website"
+            node["url"] = f"{SITE}/{lang}/"
+            node["description"] = locale["description"]
+            node["inLanguage"] = locale["inLanguage"]
             if isinstance(node.get("publisher"), dict):
-                node["publisher"]["@id"] = f"{SITE}/en/#organization"
+                node["publisher"]["@id"] = f"{SITE}/{lang}/#organization"
         elif node_type == "Organization":
-            node["@id"] = f"{SITE}/en/#organization"
-            node["url"] = f"{SITE}/en/"
+            node["@id"] = f"{SITE}/{lang}/#organization"
+            node["url"] = f"{SITE}/{lang}/"
 
 
 def build_job_posting(page_url: str, job: dict[str, str], description: str | None) -> dict:
@@ -471,8 +488,9 @@ def enhance_json_ld(
         return content
 
     fix_vacancy_breadcrumbs(graph)
-    if is_english_page(html_path, content):
-        localize_english_json_ld(graph)
+    lang = page_language(html_path, content)
+    if lang in WEBSITE_LOCALES:
+        localize_json_ld(graph, lang)
 
     rel = html_path.relative_to(ROOT).as_posix()
     job = job_postings.get(rel)
@@ -525,12 +543,13 @@ def enhance_organization(content: str, html_path: Path) -> str:
     return content[: match.start(2)] + updated_json + content[match.end(2) :]
 
 
-SERVICE_PAGE_PATTERN = re.compile(r"^(?:nl/aanbod|en/services)/([^/]+)/index\.html$")
+COUNTRY_NAMES = {"nl": "Belgi\u00eb", "en": "Belgium", "fr": "Belgique"}
+SERVICE_PAGE_PATTERN = re.compile(r"^(?:nl/aanbod|en/services|fr/services)/([^/]+)/index\.html$")
 
 
 def enhance_service(content: str, html_path: Path) -> str:
     """Add a Service node to each individual service/offering page (nl/aanbod/*,
-    en/services/*), linked to the Organization as provider, so AI answer
+    en/services/*, fr/services/*), linked to the Organization as provider, so AI answer
     engines can identify "what services does this company offer" directly
     from structured data instead of inferring it from marketing copy.
     """
@@ -574,14 +593,14 @@ def enhance_service(content: str, html_path: Path) -> str:
     if not page_url or not name:
         return content
 
-    is_en = is_english_page(html_path, content)
+    lang = page_language(html_path, content)
     service: dict = {
         "@type": "Service",
         "@id": f"{page_url}#service",
         "name": name,
         "serviceType": name,
         "provider": {"@id": organization["@id"]},
-        "areaServed": {"@type": "Country", "name": "Belgium" if is_en else "Belgi\u00eb"},
+        "areaServed": {"@type": "Country", "name": COUNTRY_NAMES[lang]},
         "url": page_url,
     }
     description = webpage.get("description")
@@ -607,10 +626,21 @@ EN_SERVICE_SLUGS = {
     "live-streaming", "mobile-studio", "presentations", "talkshows", "video-series",
     "virtual-production", "webinar-studios", "webinars",
 }
+FR_SERVICE_SLUGS = {
+    "conferences-hybrides", "evenements", "interviews", "presentations",
+    "productions-virtuelles", "series-video", "streaming-en-direct", "studio-mobile",
+    "studios", "talk-shows", "videos-educatives", "webinaires",
+}
+# Per language: (path prefix of the service pages, their slugs, catalog name)
+SERVICE_CATALOGS = {
+    "nl": ("nl/aanbod", NL_SERVICE_SLUGS, "Diensten"),
+    "en": ("en/services", EN_SERVICE_SLUGS, "Services"),
+    "fr": ("fr/services", FR_SERVICE_SLUGS, "Services"),
+}
 
-CASE_PAGE_PATTERN = re.compile(r"^(nl/cases|en/cases)/([^/]+)/index\.html$")
-SOLUTION_PAGE_PATTERN = re.compile(r"^(?:nl/oplossingen|en/solutions)/([^/]+)/index\.html$")
-INLINE_SERVICE_LINK_PATTERN = re.compile(r"(?:nl/aanbod|en/services)/([a-z0-9-]+)/")
+CASE_PAGE_PATTERN = re.compile(r"^(nl/cases|en/cases|fr/realisations)/([^/]+)/index\.html$")
+SOLUTION_PAGE_PATTERN = re.compile(r"^(?:nl/oplossingen|en/solutions|fr/solutions)/([^/]+)/index\.html$")
+INLINE_SERVICE_LINK_PATTERN = re.compile(r"(?:nl/aanbod|en/services|fr/services)/([a-z0-9-]+)/")
 
 
 def enhance_organization_offer_catalog(content: str, html_path: Path) -> str:
@@ -645,18 +675,17 @@ def enhance_organization_offer_catalog(content: str, html_path: Path) -> str:
     if not organization:
         return content
 
-    is_en = is_english_page(html_path, content)
-    prefix = "en/services" if is_en else "nl/aanbod"
-    slugs = sorted(EN_SERVICE_SLUGS if is_en else NL_SERVICE_SLUGS)
+    lang = page_language(html_path, content)
+    prefix, slugs, catalog_name = SERVICE_CATALOGS[lang]
     organization["hasOfferCatalog"] = {
         "@type": "OfferCatalog",
-        "name": "Services" if is_en else "Diensten",
+        "name": catalog_name,
         "itemListElement": [
             {
                 "@type": "Offer",
                 "itemOffered": {"@id": f"{SITE}/{prefix}/{slug}/#service"},
             }
-            for slug in slugs
+            for slug in sorted(slugs)
         ],
     }
 
@@ -678,9 +707,8 @@ def enhance_case_mentions(content: str, html_path: Path) -> str:
     # Only the visible page body: the JSON-LD in <head> lists every service (the
     # OfferCatalog), so searching there would link every case to every service.
     body = content.split("<body", 1)[-1].split('<footer class="footer">', 1)[0]
-    is_en = is_english_page(html_path, content)
-    valid_slugs = EN_SERVICE_SLUGS if is_en else NL_SERVICE_SLUGS
-    prefix = "en/services" if is_en else "nl/aanbod"
+    lang = page_language(html_path, content)
+    prefix, valid_slugs, _ = SERVICE_CATALOGS[lang]
 
     seen: list[str] = []
     for slug in INLINE_SERVICE_LINK_PATTERN.findall(body):
@@ -717,7 +745,7 @@ def enhance_case_mentions(content: str, html_path: Path) -> str:
 
 def enhance_solution_audience(content: str, html_path: Path) -> str:
     """Tag each audience-segmented solutions page (nl/oplossingen/*,
-    en/solutions/*) with an Audience node derived from its own title, so an
+    en/solutions/*, fr/solutions/*) with an Audience node derived from its own title, so an
     AI answer engine can match "solutions for X" queries directly.
     """
     rel = html_path.relative_to(ROOT).as_posix()
@@ -744,7 +772,7 @@ def enhance_solution_audience(content: str, html_path: Path) -> str:
     name = webpage.get("name", "")
     if name.endswith(TITLE_SUFFIX):
         name = name[: -len(TITLE_SUFFIX)]
-    audience_match = re.match(r"^(?:Oplossingen voor|Solutions for)\s+(.+)$", name, re.IGNORECASE)
+    audience_match = re.match(r"^(?:Oplossingen voor|Solutions for|Solutions pour(?: les)?)\s+(.+)$", name, re.IGNORECASE)
     if not audience_match:
         return content
     audience_type = audience_match.group(1).strip()
@@ -756,15 +784,60 @@ def enhance_solution_audience(content: str, html_path: Path) -> str:
     return content[: match.start(2)] + updated_json + content[match.end(2) :]
 
 
+def load_live_french_urls() -> dict[str, str]:
+    """Map NL page URL -> FR page URL, only for FR pages that exist and are not
+    noindex. A draft page is therefore never announced to search engines.
+    """
+    if not FR_URLS_PATH.exists():
+        return {}
+    live = {}
+    for nl_rel, fr_rel in json.loads(FR_URLS_PATH.read_text(encoding="utf-8")).items():
+        fr_path = ROOT / fr_rel
+        if not fr_path.exists():
+            continue
+        robots = extract_meta_robots(fr_path.read_text(encoding="utf-8"))
+        if "noindex" not in robots:
+            live[page_base_url(ROOT / nl_rel)] = page_base_url(fr_path)
+    return live
+
+
+def extract_meta_robots(content: str) -> str:
+    match = re.search(r"""<meta\s+name=['"]robots['"]\s+content=['"]([^'"]*)""", content, re.IGNORECASE)
+    return match.group(1).lower() if match else ""
+
+
+def sync_french_hreflang(content: str, french_urls: dict[str, str]) -> str:
+    """Add (or remove) the French alternate next to the existing hreflang links.
+    The page's own hreflang="nl" link tells which translation group it is in,
+    so this works for NL, EN and FR pages alike.
+    """
+    content = re.sub(
+        rf'<link rel="alternate" hreflang="{FR_HREFLANG}"[^>]*>\n', "", content
+    )
+    nl_link = re.search(r'<link rel="alternate" hreflang="nl" href="([^"]+)"', content)
+    french_url = french_urls.get(nl_link.group(1)) if nl_link else None
+    if not french_url:
+        return content
+    tag = f'<link rel="alternate" hreflang="{FR_HREFLANG}" href="{french_url}" />\n'
+    return re.sub(
+        r'(<link rel="alternate" hreflang="x-default")',
+        lambda m: tag + m.group(1),
+        content,
+        count=1,
+    )
+
+
 def optimize_html(
     content: str,
     html_path: Path,
     descriptions: dict[str, str],
     job_postings: dict[str, dict[str, str]],
+    french_urls: dict[str, str],
 ) -> str:
     base = page_base_url(html_path)
     content = LEGACY_META_BLOCK.sub(ESSENTIAL_META, content)
     content = fix_seo_urls(content, base)
+    content = sync_french_hreflang(content, french_urls)
     content = fix_json_ld_urls(content)
     content = normalize_titles(content, html_path)
     content = apply_description(content, html_path, descriptions)
@@ -786,10 +859,11 @@ def optimize_html(
 def main() -> None:
     descriptions = load_descriptions()
     job_postings = load_job_postings()
+    french_urls = load_live_french_urls()
     changed = 0
     for path in sorted(ROOT.rglob("*.html")):
         original = path.read_text(encoding="utf-8")
-        updated = optimize_html(original, path, descriptions, job_postings)
+        updated = optimize_html(original, path, descriptions, job_postings, french_urls)
         if updated != original:
             path.write_text(updated, encoding="utf-8")
             changed += 1
