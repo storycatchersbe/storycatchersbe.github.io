@@ -627,8 +627,8 @@ EN_SERVICE_SLUGS = {
     "virtual-production", "webinar-studios", "webinars",
 }
 FR_SERVICE_SLUGS = {
-    "conferences-hybrides", "evenements", "interviews", "live-streaming",
-    "presentations", "productions-virtuelles", "series-video", "studio-mobile",
+    "conferences-hybrides", "evenements", "interviews", "presentations",
+    "productions-virtuelles", "series-video", "streaming-en-direct", "studio-mobile",
     "studios", "talk-shows", "videos-educatives", "webinaires",
 }
 # Per language: (path prefix of the service pages, their slugs, catalog name)
