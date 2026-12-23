@@ -2,7 +2,7 @@
 
 > Storycatchers is een Antwerpse producent van digitale studioproducties, webinars, live streaming, hybride conferenties en educatieve videoreeksen. We helpen organisaties slimmer communiceren met medewerkers, klanten en stakeholders via professionele video- en eventproducties.
 
-> Storycatchers is an Antwerp-based producer of digital studio productions, webinars, live streaming, hybrid conferences and educational video series. We help organizations communicate smarter with employees, customers and stakeholders through professional video and event productions.
+> Storycatchers is an Antwerp-based producer of digital studio productions, webinars, live streaming, hybrid conferences and educational video series. We help organisations communicate smarter with employees, customers and stakeholders through professional video and event productions.
 
 > Storycatchers est un producteur anversois de productions digitales en studio, webinaires, streaming en direct, conférences hybrides et séries de vidéos éducatives. Nous aidons les organisations à mieux communiquer avec leurs équipes, leurs clients et leurs parties prenantes, dans nos studios à Anvers ou sur site avec notre studio mobile, à Bruxelles et partout en Belgique.
 
@@ -83,7 +83,7 @@
 - [AV-bedrijven](https://storycatchers.be/nl/oplossingen/av-bedrijven/) · [AV companies](https://storycatchers.be/en/solutions/av-companies/)
 - [Bestuurders](https://storycatchers.be/nl/oplossingen/bestuurders/) · [Executives](https://storycatchers.be/en/solutions/executives/)
 - [Communicatieprofessionals](https://storycatchers.be/nl/oplossingen/communicatieprofessionals/) · [Communication professionals](https://storycatchers.be/en/solutions/communication-professionals/)
-- [Eventorganisatoren](https://storycatchers.be/nl/oplossingen/eventorganisatoren/) · [Event organizers](https://storycatchers.be/en/solutions/event-organisers/)
+- [Eventorganisatoren](https://storycatchers.be/nl/oplossingen/eventorganisatoren/) · [Event organisers](https://storycatchers.be/en/solutions/event-organisers/)
 - [Marketeers](https://storycatchers.be/nl/oplossingen/marketeers/) · [Marketers](https://storycatchers.be/en/solutions/marketers/)
 - [Opleidingsverantwoordelijken](https://storycatchers.be/nl/oplossingen/opleidingsverantwoordelijken/) · [Training managers](https://storycatchers.be/en/solutions/training-managers/)
 
