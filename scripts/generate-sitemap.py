@@ -1,22 +1,33 @@
 #!/usr/bin/env python3
-"""Generate sitemap.xml for storycatchers.be from static HTML files."""
+"""Generate sitemap.xml for storycatchers.be from static HTML files.
+
+<lastmod> is the day the page's own content last changed. The script keeps a
+fingerprint of each page's title, text, links and media in
+scripts/page-dates.json. When the fingerprint differs from the stored one, the
+page gets today's date. Changes to the menu, footer, cookie banner or meta tags
+do not count. Commit page-dates.json together with the pages you edit.
+"""
 
 from __future__ import annotations
 
+import hashlib
+import html
+import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, tostring
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://storycatchers.be"
 SITEMAP_PATH = ROOT / "sitemap.xml"
+PAGE_DATES_PATH = ROOT / "scripts" / "page-dates.json"
 
 NOINDEX_PATTERN = re.compile(
     r'<meta\s+name=[\'"]robots[\'"]\s+content=[\'"][^"\']*noindex',
     re.IGNORECASE,
 )
-DATE_MODIFIED_PATTERN = re.compile(r'"dateModified"\s*:\s*"([^"]+)"')
 HREFLANG_PATTERN = re.compile(
     r'<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*/?>',
     re.IGNORECASE,
@@ -53,15 +64,28 @@ def page_url(html_path: Path) -> str | None:
     return f"{SITE}{url_path}"
 
 
-def extract_lastmod(content: str) -> str | None:
-    match = DATE_MODIFIED_PATTERN.search(content)
-    if not match:
-        return None
-    try:
-        dt = datetime.fromisoformat(match.group(1).replace("Z", "+00:00"))
-        return dt.astimezone(timezone.utc).strftime("%Y-%m-%d")
-    except ValueError:
-        return None
+def content_fingerprint(content: str) -> str:
+    """Hash of what a visitor sees on this page, without the shared chrome."""
+    title = re.search(r"<title>(.*?)</title>", content, re.DOTALL)
+    start = content.find("<main")
+    end = content.rfind("</main>")
+    body = content[start:end] if start != -1 and end > start else content
+    body = re.sub(r"<nav\b.*?</nav>|<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", body, flags=re.DOTALL)
+    # Links and media count too; "../" depth and cache-busting queries do not.
+    refs = [
+        re.sub(r"^(?:\.\./)+|\?v=\d+$", "", ref)
+        for ref in re.findall(r'\b(?:href|src|data-pd-webforms)="([^"]*)"', body)
+    ]
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    parts = [html.unescape(title.group(1)) if title else "", text, " ".join(refs)]
+    normalized = " ".join(" ".join(parts).split())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16]
+
+
+def load_page_dates() -> dict[str, dict[str, str]]:
+    if not PAGE_DATES_PATH.exists():
+        return {}
+    return json.loads(PAGE_DATES_PATH.read_text(encoding="utf-8"))
 
 
 def normalize_loc(url: str) -> str:
@@ -118,6 +142,10 @@ def build_sitemap(entries: list[dict]) -> str:
 def main() -> None:
     entries: list[dict] = []
     seen: set[str] = set()
+    known = load_page_dates()
+    page_dates: dict[str, dict[str, str]] = {}
+    today = datetime.now(ZoneInfo("Europe/Brussels")).strftime("%Y-%m-%d")
+    updated = 0
 
     for html_path in sorted(ROOT.rglob("index.html")):
         rel = html_path.relative_to(ROOT).as_posix()
@@ -135,16 +163,27 @@ def main() -> None:
             continue
         seen.add(loc)
 
+        fingerprint = content_fingerprint(content)
+        page_dates[rel] = known.get(rel, {})
+        if page_dates[rel].get("hash") != fingerprint:
+            page_dates[rel] = {"date": today, "hash": fingerprint}
+            updated += 1
+
         entries.append(
             {
                 "loc": loc,
-                "lastmod": extract_lastmod(content),
+                "lastmod": page_dates[rel]["date"],
                 "alternates": extract_hreflang(content, loc),
             }
         )
 
     sitemap_xml = build_sitemap(entries)
     SITEMAP_PATH.write_text(sitemap_xml, encoding="utf-8")
+    PAGE_DATES_PATH.write_text(
+        json.dumps(page_dates, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    print(f"{updated} page(s) with changed content dated {today}.")
     print(f"Generated {SITEMAP_PATH.relative_to(ROOT)} with {len(entries)} URL(s).")
 
 
