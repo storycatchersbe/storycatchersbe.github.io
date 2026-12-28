@@ -28,6 +28,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {"assets", "scripts", ".github", ".cursor", ".git"}
 
+# The form loader on webforms.pipedrive.com fetches the rest from pipedriveassets.com.
+PIPEDRIVE = "https://*.pipedrive.com https://*.pipedriveassets.com"
+
 # Google Ads and Analytics also call the visitor's local Google domain. CSP has
 # no wildcard for the ending, so list the countries that matter here.
 GOOGLE = " ".join(
@@ -44,29 +47,29 @@ POLICY = {
     "script-src": (
         "'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com "
         "https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com "
-        "https://connect.facebook.net https://*.lfeeder.com https://webforms.pipedrive.com "
+        f"https://connect.facebook.net https://*.lfeeder.com {PIPEDRIVE} "
         "https://www.youtube.com https://s.ytimg.com https://player.vimeo.com"
     ),
     "style-src": (
         "'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com "
-        "https://tagmanager.google.com"
+        f"https://tagmanager.google.com {PIPEDRIVE}"
     ),
-    "font-src": "'self' data: https://fonts.gstatic.com",
+    "font-src": f"'self' data: https://fonts.gstatic.com {PIPEDRIVE}",
     "img-src": (
         f"'self' data: {GOOGLE_ADS} https://ssl.gstatic.com https://www.gstatic.com "
-        "https://www.facebook.com https://*.lfeeder.com https://i.ytimg.com https://i.vimeocdn.com"
+        f"https://www.facebook.com https://*.lfeeder.com {PIPEDRIVE} https://i.ytimg.com https://i.vimeocdn.com"
     ),
     "media-src": "'self'",
     "connect-src": (
         f"'self' {GOOGLE_ADS} https://www.facebook.com https://connect.facebook.net "
-        "https://*.lfeeder.com https://webforms.pipedrive.com https://vimeo.com"
+        f"https://*.lfeeder.com {PIPEDRIVE} https://vimeo.com"
     ),
     "frame-src": (
-        "'self' https://webforms.pipedrive.com https://player.vimeo.com https://www.youtube.com "
+        f"'self' {PIPEDRIVE} https://player.vimeo.com https://www.youtube.com "
         "https://www.youtube-nocookie.com https://www.google.com https://www.googletagmanager.com "
         "https://td.doubleclick.net https://www.facebook.com"
     ),
-    "form-action": "'self' https://webforms.pipedrive.com https://www.facebook.com",
+    "form-action": f"'self' {PIPEDRIVE} https://www.facebook.com",
     "base-uri": "'self'",
     "object-src": "'none'",
 }
