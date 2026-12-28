@@ -9,7 +9,9 @@
     var repo = location.pathname.split('/').filter(Boolean)[0];
     if (repo) base += repo + '/';
   }
-  document.write('<base href="' + base + '">');
+  var el = document.createElement('base');
+  el.href = base;
+  document.head.appendChild(el);
 })();
 </script>
                                                 <title>Pagina niet gevonden | Storycatchers</title>
