@@ -27,6 +27,9 @@ jobs:
       - name: Optimize SEO for AI crawlers
         run: python3 scripts/optimize-seo-for-ai.py
 
+      - name: Sync security policy (CSP)
+        run: python3 scripts/sync-csp.py
+
       - name: Generate sitemap
         run: python3 scripts/generate-sitemap.py
 
